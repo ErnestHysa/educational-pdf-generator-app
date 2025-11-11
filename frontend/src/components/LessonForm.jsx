@@ -8,6 +8,18 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Checkbox } from '@/components/ui/checkbox.jsx'
 import { BookOpen, Users, Target, Sparkles } from 'lucide-react'
 
+/**
+ * A form for creating a new educational lesson.
+ *
+ * This component renders a form with fields for the lesson's topic, age group,
+ * special needs, and other parameters. It handles form state and calls the
+ * `onSubmit` function when the form is submitted.
+ *
+ * @param {object} props - The component's props.
+ * @param {function} props.onSubmit - The function to call when the form is submitted.
+ * @param {boolean} props.isGenerating - A flag to indicate if a lesson is currently being generated.
+ * @returns {JSX.Element} The rendered form component.
+ */
 export default function LessonForm({ onSubmit, isGenerating }) {
   const [formData, setFormData] = useState({
     topic: '',

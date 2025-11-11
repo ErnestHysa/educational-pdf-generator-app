@@ -1,89 +1,109 @@
-# Educational PDF Generator Application
+# Educational PDF Generator
 
-This repository contains a full-stack application designed to generate educational PDF documents. It consists of a backend API and a frontend user interface.
+The Educational PDF Generator is a full-stack web application that empowers users to create engaging, interactive, and customized educational materials for children, with a special focus on accommodating special educational needs (SEN).
 
-## Project Structure
+## Table of Contents
 
-The project is organized into two main components:
-
-- `backend/`: Contains the Python-based backend API, likely responsible for PDF generation logic, data processing, and serving API endpoints.
-- `frontend/`: Contains the frontend application, built with modern web technologies (likely React based on the extracted files), providing a user-friendly interface for interacting with the PDF generation service.
+- [Features](#features)
+- [Project Structure](#project-structure)
+- [API Endpoints](#api-endpoints)
+- [Frontend Components](#frontend-components)
+- [Setup and Installation](#setup-and-installation)
+- [Usage](#usage)
+- [Contributing](#contributing)
+- [License](#license)
 
 ## Features
 
-- **Backend API**: Handles the core logic for generating educational PDFs.
-- **Frontend UI**: Provides an intuitive interface for users to input data and trigger PDF generation.
-- **Modular Design**: Separated backend and frontend for better maintainability and scalability.
+- **Custom Lesson Generation**: Create lessons on any topic, tailored to specific age groups.
+- **Interactive Activities**: Automatically generate quizzes, matching games, riddles, and more.
+- **SEN Optimization**: Content can be optimized for children with ADHD, autism, and other special educational needs.
+- **PDF Export**: Download lessons as print-ready PDF files.
+- **User Management**: A simple user system for managing content creators.
+
+## Project Structure
+
+The project is a monorepo with a backend and frontend:
+
+- `backend/`: A Python Flask application that serves the API and handles the core logic of lesson generation.
+- `frontend/`: A React-based single-page application that provides a user-friendly interface for creating lessons.
+
+## API Endpoints
+
+The backend exposes a RESTful API for managing users and lessons.
+
+| Method | Endpoint                    | Description                                |
+|--------|-----------------------------|--------------------------------------------|
+| GET    | `/api/users`                | Retrieve a list of all users.              |
+| POST   | `/api/users`                | Create a new user.                         |
+| GET    | `/api/users/<id>`           | Retrieve a single user by their ID.        |
+| PUT    | `/api/users/<id>`           | Update a user's information.               |
+| DELETE | `/api/users/<id>`           | Delete a user.                             |
+| POST   | `/api/generate-lesson`      | Start the lesson generation process.       |
+| GET    | `/api/lesson-status/<id>`   | Get the status of a lesson generation.     |
+| GET    | `/api/download/<id>`        | Download a generated lesson as a PDF.      |
+| GET    | `/api/preview/<id>`         | Get a JSON preview of a generated lesson.  |
+
+## Frontend Components
+
+The frontend is built with React and is composed of several key components:
+
+- **`App.jsx`**: The main application component that manages state and routing.
+- **`LessonForm.jsx`**: A form for users to input the parameters for their desired lesson.
+- **`ProgressIndicator.jsx`**: A component that displays the progress of the lesson generation.
+- **`LessonResult.jsx`**: A component that shows the results of the lesson generation and provides download/preview options.
 
 ## Setup and Installation
 
-Follow these steps to set up and run the application locally.
-
 ### Prerequisites
 
-- Python 3.8+ (for the backend)
-- Node.js (LTS recommended) and pnpm (for the frontend)
-- Git
+- Python 3.8+
+- Node.js (LTS version)
+- `pnpm` package manager
 
-### Backend Setup
+### Backend
 
-1. Navigate to the `backend` directory:
-   ```bash
-   cd educational-pdf-generator-app/backend
-   ```
-2. Create and activate a Python virtual environment:
-   ```bash
-   python3 -m venv venv
-   source venv/bin/activate
-   ```
-3. Install the required Python packages:
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. Set up environment variables (e.g., database connection strings, API keys) as needed. A `.env` file might be required based on the application's configuration.
+1.  Navigate to the `backend` directory:
+    ```bash
+    cd backend
+    ```
+2.  Create and activate a virtual environment:
+    ```bash
+    python3 -m venv venv
+    source venv/bin/activate
+    ```
+3.  Install the required packages:
+    ```bash
+    pip install -r requirements.txt
+    ```
+4.  Run the backend server:
+    ```bash
+    python src/main.py
+    ```
 
-5. Run the backend application:
-   ```bash
-   python src/main.py # Or equivalent command to start your Flask/FastAPI app
-   ```
+### Frontend
 
-### Frontend Setup
-
-1. Navigate to the `frontend` directory:
-   ```bash
-   cd educational-pdf-generator-app/frontend
-   ```
-2. Install frontend dependencies using pnpm:
-   ```bash
-   pnpm install
-   ```
-3. Set up environment variables if necessary (e.g., API endpoint URL). A `.env` file might be required.
-
-4. Run the frontend development server:
-   ```bash
-   pnpm dev
-   ```
+1.  Navigate to the `frontend` directory:
+    ```bash
+    cd frontend
+    ```
+2.  Install the dependencies:
+    ```bash
+    pnpm install
+    ```
+3.  Run the frontend development server:
+    ```bash
+    pnpm dev
+    ```
 
 ## Usage
 
-Once both the backend and frontend are running:
-
-1. Access the frontend application in your web browser (usually `http://localhost:5173` or similar).
-2. Use the interface to input the necessary information for PDF generation.
-3. The frontend will communicate with the backend API to generate and retrieve the PDF.
+Once both the backend and frontend servers are running, you can access the application in your browser at `http://localhost:5173`. From there, you can use the form to generate a new educational lesson.
 
 ## Contributing
 
-Contributions are welcome! Please follow standard GitHub flow:
-
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature/your-feature-name`).
-3. Make your changes.
-4. Commit your changes (`git commit -m 'Add new feature'`).
-5. Push to the branch (`git push origin feature/your-feature-name`).
-6. Open a Pull Request.
+Contributions are welcome! Please fork the repository and open a pull request with your changes.
 
 ## License
 
-This project is licensed under the MIT License - see the `LICENSE` file for details (if available).
-
+This project is licensed under the MIT License.
