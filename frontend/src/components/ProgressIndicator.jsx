@@ -2,6 +2,17 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card.j
 import { Progress } from '@/components/ui/progress.jsx'
 import { CheckCircle, Circle, Loader2 } from 'lucide-react'
 
+/**
+ * A component to display the progress of a lesson generation.
+ *
+ * This component shows a progress bar and a list of steps, indicating
+ * which step is currently being processed.
+ *
+ * @param {object} props - The component's props.
+ * @param {number} props.currentStep - The index of the current step.
+ * @param {Array<object>} props.steps - An array of step objects, each with a 'title' and 'description'.
+ * @returns {JSX.Element} The rendered component.
+ */
 export default function ProgressIndicator({ currentStep, steps }) {
   const getStepIcon = (stepIndex, currentStepIndex) => {
     if (stepIndex < currentStepIndex) {

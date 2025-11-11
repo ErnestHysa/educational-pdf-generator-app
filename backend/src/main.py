@@ -1,3 +1,10 @@
+"""
+Main entry point for the Flask application.
+
+This module initializes the Flask app, configures the database, registers API blueprints,
+and sets up a route to serve the frontend's static files. The application follows a
+standard structure with blueprints for different API resources.
+"""
 import os
 import sys
 # DON'T CHANGE THIS !!!
@@ -24,6 +31,20 @@ with app.app_context():
 @app.route('/', defaults={'path': ''})
 @app.route('/<path:path>')
 def serve(path):
+    """
+    Serves static files from the frontend's build directory.
+
+    This function handles all routes that are not API endpoints. It serves the
+    `index.html` file for any path that doesn't correspond to an existing
+    static file, allowing the frontend React application to handle its own routing.
+
+    Args:
+        path (str): The path to the static file requested.
+
+    Returns:
+        A Flask response object containing the requested static file or `index.html`.
+        Returns a 404 error if the static folder or `index.html` is not found.
+    """
     static_folder_path = app.static_folder
     if static_folder_path is None:
             return "Static folder not configured", 404

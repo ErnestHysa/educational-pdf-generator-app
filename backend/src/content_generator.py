@@ -7,12 +7,53 @@ from datetime import datetime
 from openai import OpenAI
 
 class AdvancedContentGenerator:
+    """
+    A sophisticated content generator for creating educational lessons.
+
+    This class orchestrates the entire process of lesson creation, from
+    researching the topic and collecting assets to structuring the content
+    and generating interactive activities. It is designed to be extensible
+    and to support a variety of content types and special needs.
+
+    Attributes:
+        client: An instance of the OpenAI client.
+        temp_dirs (dict): A dictionary to keep track of temporary directories
+                          for lesson generation.
+    """
     def __init__(self):
+        """
+        Initializes the AdvancedContentGenerator.
+
+        This sets up the OpenAI client, which authenticates using the
+        OPENAI_API_KEY environment variable, and initializes a dictionary
+        to manage temporary directories.
+        """
         self.client = OpenAI()  # Uses environment variable OPENAI_API_KEY
         self.temp_dirs = {}
     
     def generate_comprehensive_lesson(self, lesson_data, lesson_id, progress_callback=None):
-        """Generate a comprehensive lesson with research, images, and activities"""
+        """
+        Generates a comprehensive educational lesson.
+
+        This is the main method that orchestrates the entire lesson generation
+        process. It calls other methods to research the topic, create content,
+        and generate activities, then compiles everything into a single
+        Markdown string.
+
+        Args:
+            lesson_data (dict): A dictionary containing the parameters for the
+                                lesson, such as 'topic' and 'ageGroup'.
+            lesson_id (str): A unique identifier for the lesson.
+            progress_callback (function, optional): A callback function to
+                                                    report progress.
+
+        Returns:
+            tuple: A tuple containing the generated Markdown content (str) and
+                   the path to the temporary directory (str).
+
+        Raises:
+            Exception: If any part of the content generation process fails.
+        """
         try:
             # Create working directory
             temp_dir = tempfile.mkdtemp(prefix=f'lesson_{lesson_id}_')
@@ -68,7 +109,19 @@ class AdvancedContentGenerator:
             raise Exception(f"Content generation failed: {str(e)}")
     
     def research_topic(self, topic):
-        """Research the topic using AI to gather comprehensive information"""
+        """
+        Researches a given topic using an AI model.
+
+        This method sends a detailed prompt to the OpenAI API to gather
+        comprehensive educational information about a topic. It also includes
+        a fallback mechanism to provide generic data if the API call fails.
+
+        Args:
+            topic (str): The topic to be researched.
+
+        Returns:
+            str: The researched content as a string.
+        """
         try:
             research_prompt = f"""
             Research the topic "{topic}" and provide comprehensive educational information suitable for children. Include:
@@ -118,7 +171,20 @@ class AdvancedContentGenerator:
             """
     
     def collect_images(self, topic, temp_dir):
-        """Simulate image collection - in a real implementation, this would search and download images"""
+        """
+        Simulates the collection of visual assets for the lesson.
+
+        In a real-world implementation, this method would search for and
+        download relevant images. Currently, it serves as a placeholder
+        that returns a dictionary of mock image paths.
+
+        Args:
+            topic (str): The topic of the lesson, used for naming images.
+            temp_dir (str): The temporary directory to store images in.
+
+        Returns:
+            dict: A dictionary of placeholder image paths.
+        """
         try:
             # Create an images directory
             images_dir = os.path.join(temp_dir, 'images')
@@ -148,7 +214,20 @@ class AdvancedContentGenerator:
             return {}
     
     def structure_educational_content(self, lesson_data, research_data):
-        """Structure the educational content based on age group and learning objectives"""
+        """
+        Structures the researched content into an educational lesson.
+
+        This method uses an AI prompt to organize the raw research data into
+        a structured, age-appropriate lesson. It also includes a fallback
+        mechanism to provide a basic structure if the AI call fails.
+
+        Args:
+            lesson_data (dict): The parameters for the lesson.
+            research_data (str): The raw research data about the topic.
+
+        Returns:
+            str: The structured educational content.
+        """
         try:
             structure_prompt = f"""
             Based on this research data about "{lesson_data['topic']}":
@@ -199,7 +278,23 @@ class AdvancedContentGenerator:
             """
     
     def generate_interactive_activities(self, lesson_data, content):
-        """Generate interactive activities based on selected activity types"""
+        """
+        Generates a set of interactive activities for the lesson.
+
+        Based on the activity types specified in the lesson data, this method
+        calls other helper methods to generate quizzes, matching games, and
+        other activities.
+
+        Args:
+            lesson_data (dict): The parameters for the lesson, including the
+                                selected 'activityTypes'.
+            content (str): The educational content of the lesson, used as a
+                           basis for the activities.
+
+        Returns:
+            dict: A dictionary where keys are activity types and values are
+                  the generated activity content.
+        """
         activities = {}
         activity_types = lesson_data.get('activityTypes', [])
         topic = lesson_data['topic']
@@ -226,7 +321,19 @@ class AdvancedContentGenerator:
             return {'error': f"Activity generation failed: {str(e)}"}
     
     def generate_quiz_questions(self, topic, content):
-        """Generate quiz questions based on the topic and content"""
+        """
+        Generates quiz questions based on the lesson's content.
+
+        This method uses an AI prompt to create a set of true/false questions
+        that are relevant to the lesson's topic and content.
+
+        Args:
+            topic (str): The topic of the lesson.
+            content (str): The educational content of the lesson.
+
+        Returns:
+            str: A string containing the generated quiz questions.
+        """
         try:
             quiz_prompt = f"""
             Based on this content about {topic}:
@@ -257,18 +364,45 @@ class AdvancedContentGenerator:
             ]
     
     def generate_matching_activity(self, topic, content):
-        """Generate matching pairs for the topic"""
+        """
+        Generates a matching activity.
+
+        Args:
+            topic (str): The topic of the lesson.
+            content (str): The content of the lesson.
+
+        Returns:
+            str: A string with the matching activity.
+        """
         return f"Match these items related to {topic}:\n• Item 1 → Description A\n• Item 2 → Description B\n• Item 3 → Description C"
     
     def generate_riddles(self, topic, content):
-        """Generate riddles about the topic"""
+        """
+        Generates riddles about the lesson's topic.
+
+        Args:
+            topic (str): The topic of the lesson.
+            content (str): The content of the lesson.
+
+        Returns:
+            list: A list of riddle strings.
+        """
         return [
             f"I am the topic you're learning about today. What am I? Answer: {topic}!",
             "I make learning fun and interactive. What am I? Answer: Educational activities!"
         ]
     
     def generate_fill_blanks(self, topic, content):
-        """Generate fill-in-the-blank exercises"""
+        """
+        Generates fill-in-the-blank questions.
+
+        Args:
+            topic (str): The topic of the lesson.
+            content (str): The content of the lesson.
+
+        Returns:
+            list: A list of fill-in-the-blank strings.
+        """
         return [
             f"Today we are learning about _______. (Answer: {topic})",
             "Interactive activities make learning more _______. (Answer: fun)",
@@ -276,14 +410,36 @@ class AdvancedContentGenerator:
         ]
     
     def generate_word_search_words(self, topic):
-        """Generate words for word search puzzle"""
+        """
+        Generates a list of words for a word search puzzle.
+
+        Args:
+            topic (str): The topic of the lesson.
+
+        Returns:
+            list: A list of words for the puzzle.
+        """
         words = [topic.upper().replace(' ', '')]
         # Add related words based on topic
         words.extend(['LEARN', 'FUN', 'FACTS', 'EXPLORE', 'DISCOVER'])
         return words
     
     def optimize_for_special_needs(self, content, activities, special_needs):
-        """Optimize content and activities for specified special needs"""
+        """
+        Optimizes the lesson content for special educational needs.
+
+        This method adds a list of optimizations to the content based on the
+        special needs selected by the user.
+
+        Args:
+            content (str): The main educational content.
+            activities (dict): A dictionary of interactive activities.
+            special_needs (list): A list of special needs to optimize for.
+
+        Returns:
+            dict: A dictionary containing the original content, activities,
+                  and a list of optimizations.
+        """
         optimizations = []
         
         if 'adhd' in special_needs:
@@ -317,7 +473,22 @@ class AdvancedContentGenerator:
         }
     
     def create_comprehensive_markdown(self, lesson_data, content_data, activities, images):
-        """Create comprehensive markdown content for the lesson"""
+        """
+        Creates the comprehensive Markdown content for the final lesson.
+
+        This method assembles all the generated content—including the main
+        text, activities, and special needs optimizations—into a single,
+        well-formatted Markdown string.
+
+        Args:
+            lesson_data (dict): The original lesson parameters.
+            content_data (dict): The structured and optimized content.
+            activities (dict): The generated interactive activities.
+            images (dict): A dictionary of image paths.
+
+        Returns:
+            str: The complete lesson in Markdown format.
+        """
         topic = lesson_data['topic']
         age_group = lesson_data['ageGroup']
         

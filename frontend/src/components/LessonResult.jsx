@@ -4,6 +4,20 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge.jsx'
 import { Download, Eye, RefreshCw, CheckCircle, FileText, Image, Puzzle } from 'lucide-react'
 
+/**
+ * A component to display the results of a generated lesson.
+ *
+ * This component shows a summary of the generated lesson, including its topic,
+ * special needs optimizations, and included activities. It also provides
+ * buttons for downloading, previewing, or starting a new lesson.
+ *
+ * @param {object} props - The component's props.
+ * @param {object} props.lessonData - The data for the generated lesson.
+ * @param {function} props.onDownload - The function to call when the download button is clicked.
+ * @param {function} props.onStartNew - The function to call when the "start new" button is clicked.
+ * @param {function} props.onPreview - The function to call when the preview button is clicked.
+ * @returns {JSX.Element} The rendered component.
+ */
 export default function LessonResult({ lessonData, onDownload, onStartNew, onPreview }) {
   const [isDownloading, setIsDownloading] = useState(false)
 

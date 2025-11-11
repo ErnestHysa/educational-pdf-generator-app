@@ -5,6 +5,16 @@ import LessonResult from './components/LessonResult.jsx'
 import { GraduationCap, Heart, Sparkles } from 'lucide-react'
 import './App.css'
 
+/**
+ * The main component for the Educational PDF Generator application.
+ *
+ * This component manages the overall state of the application, including the
+ * current view (form, generating, result), the progress of lesson generation,
+ * and the data for the generated lesson. It also contains the logic for
+ * interacting with the backend API to generate and download lessons.
+ *
+ * @returns {JSX.Element} The rendered application component.
+ */
 function App() {
   const [currentView, setCurrentView] = useState('form') // 'form', 'generating', 'result'
   const [currentStep, setCurrentStep] = useState(0)
@@ -37,6 +47,16 @@ function App() {
     }
   ]
 
+  /**
+   * Handles the submission of the lesson generation form.
+   *
+   * This function sends the form data to the backend to start the lesson
+   * generation process. It then polls the backend for progress updates
+   * until the lesson is complete, at which point it updates the view to
+   * display the results.
+   *
+   * @param {object} formData - The data from the lesson creation form.
+   */
   const handleFormSubmit = async (formData) => {
     setCurrentView('generating')
     setCurrentStep(0)
@@ -102,6 +122,11 @@ function App() {
     }
   }
 
+  /**
+   * Handles the downloading of the generated lesson PDF.
+   *
+   * @param {string} lessonId - The unique ID of the lesson to download.
+   */
   const handleDownload = async (lessonId) => {
     try {
       const response = await fetch(`/api/download/${lessonId}`)
@@ -126,6 +151,11 @@ function App() {
     }
   }
 
+  /**
+   * Fetches and displays a preview of the lesson.
+   *
+   * @param {string} lessonId - The ID of the lesson to preview.
+   */
   const handlePreview = async (lessonId) => {
     try {
       const response = await fetch(`/api/preview/${lessonId}`)
@@ -141,6 +171,9 @@ function App() {
     }
   }
 
+  /**
+   * Resets the application to its initial state to start a new lesson.
+   */
   const handleStartNew = () => {
     setCurrentView('form')
     setCurrentStep(0)

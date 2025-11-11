@@ -1,3 +1,11 @@
+"""
+API routes for lesson generation and management.
+
+This blueprint handles the entire lifecycle of creating educational lessons,
+from initiating the generation process to tracking its status and allowing
+downloads. It uses a background thread to handle the long-running task of
+content creation, ensuring the API remains responsive.
+"""
 from flask import Blueprint, request, jsonify, send_file
 import os
 import json
@@ -18,7 +26,18 @@ content_generator = AdvancedContentGenerator()
 
 @lesson_bp.route('/generate-lesson', methods=['POST'])
 def generate_lesson():
-    """Start lesson generation process"""
+    """
+    Starts the asynchronous lesson generation process.
+
+    This endpoint accepts lesson parameters via a POST request and kicks off
+    a background thread to generate the lesson content and PDF. It immediately
+    returns a lesson ID that can be used to poll for the generation status.
+
+    Returns:
+        A JSON response containing the lesson_id and a 202 Accepted status
+        code, indicating that the process has been started. Returns a 400
+        or 500 error if the request is invalid or an error occurs.
+    """
     try:
         data = request.get_json()
         
@@ -89,7 +108,20 @@ def generate_lesson():
 
 @lesson_bp.route('/lesson-status/<lesson_id>', methods=['GET'])
 def get_lesson_status(lesson_id):
-    """Get the current status of lesson generation"""
+    """
+    Retrieves the status of a lesson generation process.
+
+    This endpoint is used to poll for the progress of a lesson generation
+    task. It returns the current status, including the current step and any
+    errors that may have occurred.
+
+    Args:
+        lesson_id (str): The unique identifier for the lesson.
+
+    Returns:
+        A JSON response with the current progress of the lesson generation.
+        Returns a 404 error if the lesson_id is not found.
+    """
     try:
         if lesson_id not in lesson_progress:
             return jsonify({'error': 'Lesson not found'}), 404
@@ -103,7 +135,20 @@ def get_lesson_status(lesson_id):
 
 @lesson_bp.route('/download/<lesson_id>', methods=['GET'])
 def download_lesson(lesson_id):
-    """Download the generated PDF lesson"""
+    """
+    Downloads the generated PDF for a completed lesson.
+
+    This endpoint provides access to the final PDF file. It returns the
+    file as an attachment, prompting the user to download it.
+
+    Args:
+        lesson_id (str): The unique identifier for the lesson.
+
+    Returns:
+        A PDF file as an attachment. Returns a 404 error if the lesson is
+        not found, a 400 error if the lesson is not yet complete, or a 500
+        error if the file is missing or generation failed.
+    """
     try:
         if lesson_id not in lesson_progress:
             return jsonify({'error': 'Lesson not found'}), 404
@@ -132,7 +177,20 @@ def download_lesson(lesson_id):
 
 @lesson_bp.route('/preview/<lesson_id>', methods=['GET'])
 def preview_lesson(lesson_id):
-    """Get preview data for the lesson"""
+    """
+    Retrieves preview data for a completed lesson.
+
+    This endpoint returns a JSON summary of the lesson's metadata, such as
+    the topic, page count, and activity types, without requiring a full
+    download of the PDF.
+
+    Args:
+        lesson_id (str): The unique identifier for the lesson.
+
+    Returns:
+        A JSON response with the lesson's preview data. Returns a 404 error
+        if the lesson is not found or a 400 error if it's not yet complete.
+    """
     try:
         if lesson_id not in lesson_progress:
             return jsonify({'error': 'Lesson not found'}), 404
@@ -160,7 +218,24 @@ def preview_lesson(lesson_id):
         return jsonify({'error': str(e)}), 500
 
 def convert_markdown_to_pdf(markdown_content, temp_dir, lesson_id):
-    """Convert markdown content to PDF"""
+    """
+    Converts a Markdown string to a PDF file.
+
+    This helper function takes Markdown content, writes it to a temporary file,
+    and then uses an external tool (`manus-md-to-pdf`) to perform the
+    conversion.
+
+    Args:
+        markdown_content (str): The Markdown content to be converted.
+        temp_dir (str): The temporary directory to write the files to.
+        lesson_id (str): The unique ID of the lesson, used for naming files.
+
+    Returns:
+        str: The file path to the generated PDF.
+
+    Raises:
+        Exception: If the PDF conversion fails for any reason.
+    """
     try:
         # Write markdown to file
         markdown_path = os.path.join(temp_dir, f'lesson_{lesson_id}.md')
